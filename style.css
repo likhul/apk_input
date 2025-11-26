@@ -1,0 +1,608 @@
+/* ========================================= */
+/* === 1. CONFIG & VARIABLES === */
+/* ========================================= */
+:root {
+    /* Primary Colors */
+    --primary: #7a5f49;
+    --primary-hover: #5e4836;
+    --primary-soft: #efebe9;
+    
+    /* Functional Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #363949;
+    --light: #f3f4f6;
+    --white: #ffffff;
+
+    /* Text Colors */
+    --text-main: #363949;
+    --text-muted: #7d8da1;
+
+    /* Spacing */
+    --card-border-radius: 1rem;
+    --border-radius-1: 0.4rem;
+    --sidebar-width: 250px;
+    --box-shadow: 0 1rem 2rem rgba(132, 139, 200, 0.1);
+    --transition: all 300ms ease;
+}
+
+/* ========================================= */
+/* === 2. RESET & BASE STYLES (SUPER FIX) === */
+/* ========================================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box !important; /* Wajib agar ukuran konsisten */
+    outline: 0;
+    border: 0;
+    text-decoration: none;
+    list-style: none;
+    appearance: none;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: var(--light);
+    color: var(--text-main);
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+}
+
+/* ========================================= */
+/* === 3. SIDEBAR NAVIGATION === */
+/* ========================================= */
+.sidebar {
+    position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh;
+    background: var(--white); box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    z-index: 100; display: flex; flex-direction: column; padding-top: 1rem;
+}
+.sidebar-header { display: flex; align-items: center; gap: 1rem; padding: 0 1.8rem; margin-bottom: 2rem; }
+.sidebar-header .logo-icon { font-size: 2rem; color: var(--primary); }
+.sidebar-header h3 { font-weight: 700; font-size: 1.2rem; color: var(--text-main); }
+.brand-highlight { color: var(--primary); }
+.sidebar ul { display: flex; flex-direction: column; height: 100%; }
+.nav-link { display: flex; align-items: center; color: var(--text-muted); height: 3.7rem; gap: 1rem; position: relative; margin-left: 2rem; transition: var(--transition); }
+.nav-link span { font-size: 1.6rem; transition: var(--transition); }
+.nav-link:hover { color: var(--primary); }
+.nav-link.active { background: var(--primary-soft); color: var(--primary); margin-left: 0; border-top-right-radius: var(--border-radius-2); border-bottom-right-radius: var(--border-radius-2); }
+.nav-link.active::before { content: ''; width: 6px; height: 100%; background: var(--primary); }
+.nav-link.active span { margin-left: calc(1rem - 3px); }
+.logout-btn { position: absolute; bottom: 2rem; width: 100%; }
+
+/* ========================================= */
+/* === 4. MAIN CONTENT AREA (LAYOUT) === */
+/* ========================================= */
+.content-area {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 2rem; /* Padding konsisten */
+    transition: var(--transition);
+    min-height: 100vh;
+    padding-bottom: 100px;
+    overflow-y: auto;
+}
+
+/* Header Dashboard (Patokan Lebar) */
+header {
+    width: 100%; /* Full Width */
+    background: var(--white);
+    padding: 1.2rem 1.8rem;
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+header h2 { font-size: 1.8rem; font-weight: 800; color: #2d2d2d; }
+.text-muted { color: var(--text-muted); }
+.header-right { display: flex; align-items: center; gap: 2rem; }
+.profile-info { text-align: right; }
+.profile-photo { width: 3rem; height: 3rem; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+.avatar-placeholder { font-size: 1.2rem; }
+
+/* ========================================= */
+/* === 5. GRID SYSTEM (FIX UTAMA) === */
+/* ========================================= */
+
+/* --- PERBAIKAN: SEMUA HALAMAN JADI 1 KOLOM (ATAS-BAWAH) --- */
+/* Ini membuat Form dan Tabel lebarnya SAMA PERSIS dengan Dashboard Header */
+.container-grid {
+    display: grid;
+    grid-template-columns: 1fr !important; /* Paksa 1 Kolom Penuh */
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Kartu Putih (Container) */
+.container-card {
+    background: var(--white);
+    border-radius: var(--card-border-radius);
+    padding: 1.8rem;
+    box-shadow: var(--box-shadow);
+    width: 100%; /* Full Width */
+}
+
+/* Form & Input Styling */
+.form-container { max-width: 100%; }
+.container-card h2 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+.form-instruction { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.2rem; }
+
+/* Agar Form "Identitas" (Mahasiswa & Matkul) rapi sejajar */
+.form-group { display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; }
+.form-group label { width: 100%; margin-bottom: 5px; font-size: 14px; font-weight: 700; color: var(--primary); }
+.form-group select, .form-group input { flex: 1; min-width: 200px; padding: 0.8rem 1rem; border-radius: var(--border-radius-1); background: #fcfcfc; border: 1px solid #d1d5db; color: var(--text-main); }
+input:focus, select:focus { border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 3px rgba(122, 95, 73, 0.15); }
+
+/* Grid Nilai (4 Kotak Kecil) */
+.nilai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.separator { display: flex; align-items: center; text-align: center; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.separator::before, .separator::after { content: ''; flex: 1; border-bottom: 1px solid #e5e7eb; }
+.separator span { padding: 0 10px; }
+.result-box input { background: var(--primary); color: var(--white); font-weight: 800; text-align: center; font-size: 1.5rem; border: none; }
+
+/* Tombol Form */
+.form-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+button { padding: 0.8rem 1.5rem; border-radius: var(--border-radius-1); font-weight: 600; cursor: pointer; transition: var(--transition); }
+.btn-primary { background: var(--primary); color: white; width: 100%; border:none;}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn-secondary { background: transparent; border: 1px solid var(--danger); color: var(--danger); display: none; }
+.btn-secondary:hover { background: var(--danger); color: white; }
+.btn-secondary.show { display: block; }
+
+/* ========================================= */
+/* === 6. TABLES & LISTS === */
+/* ========================================= */
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px; }
+.search-box { position: relative; width: 250px; }
+.search-box span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.2rem; }
+.search-box input { padding-left: 2.5rem; border-radius: 20px; width: 100%; }
+
+.table-responsive { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 1rem; text-align: left; background: #f9fafb; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; }
+td { padding: 1rem; border-bottom: 1px solid #f3f4f6; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border: none; }
+tr:hover { background: #fdfdfd; }
+
+.badge { padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; }
+.badge-success { background: #def7ec; color: var(--success); } 
+.badge-warning { background: #fef3c7; color: var(--warning); } 
+.badge-danger { background: #fde8e8; color: var(--danger); } 
+
+/* --- FIX TOMBOL EDIT/HAPUS SEJAJAR --- */
+td.kolom-aksi { white-space: nowrap; width: 1%; text-align: center; }
+.btn-aksi { 
+    display: inline-flex !important; align-items: center; justify-content: center; 
+    padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; margin: 0 3px !important; 
+    border: none; cursor: pointer; width: auto !important; 
+}
+.btn-edit { background: var(--primary-soft); color: var(--primary); }
+.btn-edit:hover { background: var(--primary); color: white; }
+.btn-delete { background: #fef2f2; color: var(--danger); }
+.btn-delete:hover { background: var(--danger); color: white; }
+
+.pagination-container { display: flex; justify-content: flex-end; padding-top: 1rem; gap: 5px; }
+.pagination-container button { padding: 0.4rem 1rem; border: 1px solid #eee; background: white; color: var(--text-main); cursor: pointer; }
+.pagination-container button:disabled { opacity: 0.5; cursor: default; }
+
+/* Dashboard Widgets */
+.page-content { display: none; animation: fadeIn 0.4s ease; width: 100% !important; }
+.active-page { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-bottom: 2rem; width: 100%; }
+.card { background: var(--white); padding: 1.8rem; border-radius: var(--card-border-radius); box-shadow: var(--box-shadow); transition: var(--transition); border: 1px solid rgba(0,0,0,0.02); display: flex; align-items: center; gap: 1rem; width: 100%; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 1.5rem 2.5rem rgba(132, 139, 200, 0.15); }
+.card-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; }
+.card-icon.people { background: var(--primary); }
+.card-icon.dosen { background: var(--warning); }
+.card-icon.matkul { background: var(--danger); }
+.info h3 { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+.info h1 { font-size: 2.2rem; font-weight: 700; color: var(--text-main); margin: 0; }
+.activity-list li { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+
+/* ========================================= */
+/* === 7. EXTRAS (Modal, Toast, Login) === */
+/* ========================================= */
+#toast-notification { position: fixed; bottom: 30px; right: 30px; background: var(--text-main); color: white; padding: 1rem 2rem; border-radius: var(--border-radius-1); box-shadow: var(--box-shadow); opacity: 0; visibility: hidden; transition: 0.4s; z-index: 2000; }
+#toast-notification.show { opacity: 1; visibility: visible; transform: translateY(-10px); }
+#toast-notification.success { background: var(--success); }
+#toast-notification.error { background: var(--danger); }
+.skeleton { width: 100%; height: 20px; background: #eee; border-radius: 4px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 9999; opacity: 0; transition: opacity 0.3s ease; }
+.modal-backdrop.show { display: flex; opacity: 1;}
+.modal-content { background: var(--white); padding: 30px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s ease; }
+.modal-backdrop.show .modal-content { transform: translateY(0); }
+.contact-header-icon span { font-size: 48px; color: var(--primary); background: var(--primary-soft); padding: 15px; border-radius: 50%; margin-bottom: 15px; display: inline-block; }
+.contact-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.contact-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: white; transition: transform 0.2s; cursor: pointer; border: none;}
+.contact-btn:hover { transform: translateY(-2px); }
+.contact-btn.whatsapp { background-color: #25D366; }
+.contact-btn.email { background-color: var(--primary); }
+.full-width { width: 100%; background: transparent; border: 1px solid #ddd; color: var(--text-main); }
+.full-width:hover { background: #f3f4f6; }
+
+/* Login Page */
+.login-body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #e0d4c7; background-image: radial-gradient(#bfaea0 1px, transparent 1px); background-size: 20px 20px; margin: 0; padding: 20px; }
+.login-card-modern { display: flex; background: var(--white); width: 100%; max-width: 900px; min-height: 550px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(78, 64, 51, 0.25); overflow: hidden; animation: fadeIn 0.6s ease-out; }
+.login-visual { flex: 1; background: linear-gradient(135deg, #4e4033 0%, var(--primary) 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; position: relative; }
+.visual-icon { font-size: 64px; margin-bottom: 20px; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 50%; }
+.login-visual h2 { font-size: 32px; margin-bottom: 10px; border: none; color: white; }
+.login-visual p { font-size: 16px; opacity: 0.9; line-height: 1.6; }
+.login-content { flex: 1.2; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+.form-header { margin-bottom: 40px; }
+.form-header h3 { font-size: 28px; color: var(--text-main); margin-bottom: 8px; }
+.input-wrapper { position: relative; }
+.input-wrapper .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #a89b91; font-size: 20px; }
+.login-content input { padding-left: 50px; background: #fff; border: 1px solid #d1d5db; }
+#btn-login { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--primary); color: white; padding: 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+#btn-login:hover { background: var(--primary-hover); }
+#login-message { margin-top: 20px; text-align: center; font-size: 14px; min-height: 20px; }
+.login-footer { text-align: center; margin-top: 30px; font-size: 14px; color: var(--text-muted); }
+.login-footer a { color: var(--text-main); font-weight: 700; }
+input[type="checkbox"] { width: auto !important; margin-right: 8px; cursor: pointer; accent-color: var(--primary); transform: scale(1.2); }
+.form-options { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; font-size: 14px; }
+.form-options a { color: var(--primary); font-weight: 600; }
+.form-options label { display: flex; align-items: center; margin: 0; cursor: pointer; font-weight: 500; }
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    .content-area { margin-left: 0 !important; width: 100% !important; padding: 1rem !important; }
+    .stat-cards { grid-template-columns: 1fr; }
+    .login-card-modern { flex-direction: column; max-width: 400px; }
+    .login-visual { padding: 30px; min-height: 150px; }
+    .login-visual h2 { font-size: 24px; }
+    .login-visual p, .visual-icon { display: none; }
+    .login-content { padding: 30px; }
+}
+
+/* ========================================= */
+/* === 6. FORMS & LAYOUT GRID (INTI PERBAIKAN) === */
+/* ========================================= */
+
+/* Layout Default (Kiri-Kanan) untuk halaman selain Input Nilai */
+.container-grid { 
+    display: grid; 
+    grid-template-columns: 350px auto; 
+    gap: 1.8rem; 
+    width: 100% !important; 
+}
+
+/* KHUSUS INPUT NILAI: Layout ATAS-BAWAH (1 Kolom) */
+#page-input-nilai .container-grid { 
+    grid-template-columns: 1fr !important; 
+    gap: 2rem; 
+}
+
+/* Container Putih */
+.container-card { 
+    background: var(--white); 
+    border-radius: var(--card-border-radius); 
+    padding: 1.8rem; 
+    box-shadow: var(--box-shadow); 
+    width: 100% !important; 
+}
+
+.container-card h2 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+.form-instruction { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* --- Form Group --- */
+.form-group { margin-bottom: 1.2rem; }
+
+/* Khusus Identitas (Mahasiswa & Matkul): Label di Atas, Input Sejajar */
+#page-input-nilai .form-group { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    align-items: flex-end; 
+}
+#page-input-nilai .form-group label { 
+    width: 100%; /* Label ambil baris penuh */
+    margin-bottom: 5px; 
+    font-size: 14px; 
+    font-weight: 700; 
+    color: var(--primary); 
+}
+#page-input-nilai .form-group select { 
+    flex: 1; /* Input berbagi lebar */
+    min-width: 200px; 
+}
+
+/* Input Fields Umum */
+label { display: block; color: var(--text-main); font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+input, select { width: 100%; padding: 0.8rem 1rem; border-radius: var(--border-radius-1); background: #fcfcfc; border: 1px solid #d1d5db; color: var(--text-main); font-family: inherit; transition: var(--transition); }
+input:focus, select:focus { border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 3px rgba(122, 95, 73, 0.15); }
+
+/* Nilai Grid (4 Kotak Kecil) */
+.nilai-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+    margin-bottom: 1.5rem; 
+}
+.separator { display: flex; align-items: center; text-align: center; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.separator::before, .separator::after { content: ''; flex: 1; border-bottom: 1px solid #e5e7eb; }
+.separator span { padding: 0 10px; }
+
+.result-box input { background: var(--primary); color: var(--white); font-weight: 800; text-align: center; font-size: 1.5rem; border: none; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+button { padding: 0.8rem 1.5rem; border-radius: var(--border-radius-1); font-weight: 600; cursor: pointer; transition: var(--transition); }
+.btn-primary { background: var(--primary); color: white; width: 100%; border:none;}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn-secondary { background: transparent; border: 1px solid var(--danger); color: var(--danger); display: none; }
+.btn-secondary:hover { background: var(--danger); color: white; }
+.btn-secondary.show { display: block; }
+
+/* ========================================= */
+/* === 7. TABLES (TAMPILAN PRO & BUTTON FIX) === */
+/* ========================================= */
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.search-box { position: relative; width: 250px; }
+.search-box span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.2rem; }
+.search-box input { padding-left: 2.5rem; border-radius: 20px; width: 100%; }
+
+.table-responsive { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 1rem; text-align: left; background: #f9fafb; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; }
+td { padding: 1rem; border-bottom: 1px solid #f3f4f6; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border: none; }
+tr:hover { background: #fdfdfd; }
+
+.badge { padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; }
+.badge-success { background: #def7ec; color: var(--success); } 
+.badge-warning { background: #fef3c7; color: var(--warning); } 
+.badge-danger { background: #fde8e8; color: var(--danger); } 
+
+/* --- FIX TOMBOL EDIT/HAPUS SEJAJAR --- */
+td.kolom-aksi {
+    white-space: nowrap; /* Mencegah tombol turun baris */
+    width: 1%; /* Memadatkan kolom agar pas dengan isi */
+    text-align: center;
+}
+.btn-aksi { 
+    display: inline-flex !important; /* Paksa sejajar */
+    align-items: center; 
+    justify-content: center; 
+    padding: 6px 12px; 
+    border-radius: 6px; 
+    font-size: 0.8rem; 
+    margin: 0 3px !important; /* Jarak antar tombol */
+    border: none; 
+    cursor: pointer; 
+    width: auto !important; /* Mencegah tombol melebar full width */
+}
+.btn-edit { background: var(--primary-soft); color: var(--primary); }
+.btn-edit:hover { background: var(--primary); color: white; }
+.btn-delete { background: #fef2f2; color: var(--danger); }
+.btn-delete:hover { background: var(--danger); color: white; }
+
+.pagination-container { display: flex; justify-content: flex-end; padding-top: 1rem; gap: 5px; }
+.pagination-container button { padding: 0.4rem 1rem; border: 1px solid #eee; background: white; color: var(--text-main); cursor: pointer; }
+.pagination-container button:disabled { opacity: 0.5; cursor: default; }
+
+/* ========================================= */
+/* === 8. MODAL & EXTRAS === */
+/* ========================================= */
+#toast-notification { position: fixed; bottom: 30px; right: 30px; background: var(--text-main); color: white; padding: 1rem 2rem; border-radius: var(--border-radius-1); box-shadow: var(--box-shadow); opacity: 0; visibility: hidden; transition: 0.4s; z-index: 2000; }
+#toast-notification.show { opacity: 1; visibility: visible; transform: translateY(-10px); }
+#toast-notification.success { background: var(--success); }
+#toast-notification.error { background: var(--danger); }
+.skeleton { width: 100%; height: 20px; background: #eee; border-radius: 4px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+/* --- Modal Login/Kontak --- */
+.modal-backdrop { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); 
+    display: none; align-items: center; justify-content: center; 
+    z-index: 9999; opacity: 0; transition: opacity 0.3s ease;
+}
+.modal-backdrop.show { display: flex; opacity: 1;}
+.modal-content { 
+    background: var(--white); padding: 30px; border-radius: 16px; 
+    width: 90%; max-width: 400px; text-align: center; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); transition: transform 0.3s ease;
+}
+.modal-backdrop.show .modal-content { transform: translateY(0); }
+
+.contact-header-icon span { font-size: 48px; color: var(--primary); background: var(--primary-soft); padding: 15px; border-radius: 50%; margin-bottom: 15px; display: inline-block; }
+.contact-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.contact-btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; color: white; transition: transform 0.2s; cursor: pointer; border: none;}
+.contact-btn:hover { transform: translateY(-2px); }
+.contact-btn.whatsapp { background-color: #25D366; }
+.contact-btn.email { background-color: var(--primary); }
+.full-width { width: 100%; background: transparent; border: 1px solid #ddd; color: var(--text-main); }
+.full-width:hover { background: #f3f4f6; }
+
+/* ========================================= */
+/* === 9. HALAMAN LOGIN (FIXED RAPI) === */
+/* ========================================= */
+
+/* Container Utama Login */
+.login-body { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    background-color: #e0d4c7; 
+    background-image: radial-gradient(#bfaea0 1px, transparent 1px); 
+    background-size: 20px 20px; 
+    margin: 0; 
+    padding: 20px; 
+}
+
+/* Kartu Login (Kotak Besar) */
+.login-card-modern { 
+    display: flex; 
+    background: var(--white); 
+    width: 100%; 
+    max-width: 900px; 
+    min-height: 550px; 
+    border-radius: 24px; 
+    box-shadow: 0 25px 50px -12px rgba(78, 64, 51, 0.25); 
+    overflow: hidden; 
+    animation: fadeIn 0.6s ease-out; 
+}
+
+/* Bagian Kiri (Cokelat) */
+.login-visual { 
+    flex: 1; 
+    background: linear-gradient(135deg, #4e4033 0%, var(--primary) 100%); 
+    color: #fff; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    padding: 40px; 
+    position: relative; 
+}
+.visual-icon { 
+    font-size: 64px; 
+    margin-bottom: 20px; 
+    background: rgba(255,255,255,0.2); 
+    padding: 20px; 
+    border-radius: 50%; 
+}
+.login-visual h2 { font-size: 32px; margin-bottom: 10px; border: none; color: white; }
+.login-visual p { font-size: 16px; opacity: 0.9; line-height: 1.6; }
+
+/* Bagian Kanan (Form Putih) */
+.login-content { 
+    flex: 1.2; 
+    padding: 50px 60px; /* Padding kiri-kanan diperbesar agar rapi */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+}
+
+/* Header Form */
+.form-header { margin-bottom: 30px; }
+.form-header h3 { font-size: 28px; color: var(--text-main); margin-bottom: 8px; font-weight: 800; }
+
+/* Form Elements */
+#login-form {
+    width: 100%; /* Wajib agar elemen anak bisa full width */
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Wrapper Input agar Icon bisa masuk */
+.input-wrapper { 
+    position: relative; 
+    width: 100%; /* PENTING: Agar kotak input lurus dengan tombol */
+}
+
+.input-wrapper .input-icon { 
+    position: absolute; 
+    left: 15px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #a89b91; 
+    font-size: 20px; 
+    pointer-events: none; /* Agar klik tembus ke input */
+}
+
+/* Input Field Email & Password */
+.login-content input[type="email"], 
+.login-content input[type="password"] { 
+    width: 100%; /* PENTING: Memaksa input selebar container */
+    padding: 14px 14px 14px 45px; /* Padding kiri lebih besar untuk icon */
+    background: #fff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.login-content input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(122, 95, 73, 0.1);
+}
+
+/* Opsi (Ingat Saya & Lupa Pass) */
+.form-options { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin-bottom: 30px; 
+    font-size: 14px;
+    width: 100%;
+}
+.form-options a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.form-options a:hover { text-decoration: underline; }
+
+/* Checkbox Custom */
+input[type="checkbox"] { 
+    width: 16px !important; 
+    height: 16px !important;
+    margin-right: 8px; 
+    cursor: pointer; 
+    accent-color: var(--primary); 
+}
+
+/* Tombol Login */
+#btn-login { 
+    width: 100%; /* PENTING: Memaksa tombol selebar container */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 10px; 
+    background: var(--primary); 
+    color: white; 
+    padding: 16px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    font-size: 15px;
+    cursor: pointer; 
+    transition: background 0.3s;
+}
+#btn-login:hover { background: var(--primary-hover); }
+
+/* Footer & Pesan Error */
+#login-message { margin-top: 15px; text-align: center; font-size: 14px; min-height: 20px; }
+.login-footer { text-align: center; margin-top: 25px; font-size: 14px; color: var(--text-muted); }
+.login-footer a { color: var(--text-main); font-weight: 700; text-decoration: none; }
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .login-card-modern { flex-direction: column; max-width: 90%; min-height: auto; }
+    .login-visual { padding: 40px 20px; min-height: auto; }
+    .login-visual h2 { font-size: 24px; }
+    .login-visual p, .visual-icon { display: none; }
+    .login-content { padding: 40px 30px; }
+}
+/* ========================================= */
+/* === 10. RESPONSIVE === */
+/* ========================================= */
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    .content-area { margin-left: 0 !important; width: 100% !important; padding: 1rem !important; }
+    .stat-cards { grid-template-columns: 1fr; }
+    .login-card-modern { flex-direction: column; max-width: 400px; }
+    .login-visual { padding: 30px; min-height: 150px; }
+    .login-visual h2 { font-size: 24px; }
+    .login-visual p, .visual-icon { display: none; }
+    .login-content { padding: 30px; }
+}

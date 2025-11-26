@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD Pro - Dashboard Akademik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+             <span class="material-icons-sharp logo-icon">school</span>
+             <h3>SIAKAD <span class="brand-highlight">PRO</span></h3>
+        </div>
+        <ul>
+            <li class="nav-link active" data-page="page-dashboard">
+                <span class="material-icons-sharp">dashboard</span>
+                <a href="#">Dashboard</a>
+            </li>
+            <li class="nav-link" data-page="page-input-nilai">
+                <span class="material-icons-sharp">grading</span>
+                <a href="#">Input Nilai</a>
+            </li>
+            <li class="nav-link" data-page="page-mahasiswa">
+                <span class="material-icons-sharp">people</span>
+                <a href="#">Data Mahasiswa</a>
+            </li>
+            <li class="nav-link" data-page="page-dosen">
+                <span class="material-icons-sharp">account_circle</span>
+                <a href="#">Data Dosen</a>
+            </li>
+            <li class="nav-link" data-page="page-matkul">
+                <span class="material-icons-sharp">menu_book</span>
+                <a href="#">Mata Kuliah</a>
+            </li>
+            
+            <li class="nav-link logout-btn" id="btn-logout">
+                <span class="material-icons-sharp">logout</span>
+                <a href="#">Keluar Sistem</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="content-area">
+        
+        <header>
+            <div class="header-left">
+                <h2 id="page-title">Dashboard</h2>
+                <small class="text-muted">Sistem Informasi Akademik Terpadu</small>
+            </div>
+            <div class="header-right">
+                <div class="theme-toggler">
+                    <span class="material-icons-sharp active">light_mode</span>
+                </div>
+                <div class="profile-info">
+                    <p>Halo, <b>Admin</b></p>
+                    <small>Administrator</small>
+                </div>
+                <div class="profile-photo">
+                    <img src="https://ui-avatars.com/api/?name=Admin+Siakad&background=7a5f49&color=fff" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <section id="page-dashboard" class="page-content active-page">
+            <div class="stat-cards">
+                <div class="card">
+                    <div class="card-icon people">
+                        <span class="material-icons-sharp">people</span>
+                    </div>
+                    <div class="info">
+                        <h3>Mahasiswa Aktif</h3>
+                        <h1 id="stat-total-mahasiswa">0</h1>
+                    </div>
+                    <div class="progress-bar"><div style="width: 80%"></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon dosen">
+                        <span class="material-icons-sharp">account_circle</span>
+                    </div>
+                    <div class="info">
+                        <h3>Dosen Pengajar</h3>
+                        <h1 id="stat-total-dosen">0</h1>
+                    </div>
+                    <div class="progress-bar"><div style="width: 60%"></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-icon matkul">
+                        <span class="material-icons-sharp">menu_book</span>
+                    </div>
+                    <div class="info">
+                        <h3>Mata Kuliah</h3>
+                        <h1 id="stat-total-matkul">0</h1>
+                    </div>
+                    <div class="progress-bar"><div style="width: 45%"></div></div>
+                </div>
+            </div>
+            
+            <div class="recent-activity container-card">
+                 <div class="card-header">
+                    <h2>Aktivitas Penilaian Terbaru</h2>
+                 </div>
+                 <ul id="list-aktivitas-terbaru" class="activity-list">
+                    <li class="skeleton-activity"><div class="skeleton"></div></li>
+                    <li class="skeleton-activity"><div class="skeleton"></div></li>
+                 </ul>
+            </div>
+        </section>
+
+        <section id="page-input-nilai" class="page-content">
+            <div class="container-grid">
+                <div class="form-container container-card">
+                    <h2 id="form-title-nilai">Formulir Penilaian</h2>
+                    <p class="form-instruction">Isi komponen nilai untuk mengkalkulasi Nilai Akhir secara otomatis.</p>
+                    
+                    <form id="form-nilai">
+                        <div class="form-group">
+                            <label>Identitas Akademik</label>
+                            <select id="nilai-nim-select" required>
+                                <option value="">-- Pilih Mahasiswa --</option>
+                            </select>
+                            
+                            <select id="nilai-matkul-select" required>
+                                <option value="">-- Pilih Mata Kuliah --</option>
+                            </select>
+                        </div>
+
+                        <div class="separator"><span>Komponen Nilai</span></div>
+                        
+                        <div class="nilai-grid">
+                            <div class="input-box">
+                                <label>Hadir (10%)</label>
+                                <input type="number" id="n-hadir" min="0" max="100" required placeholder="0">
+                            </div>
+                            <div class="input-box">
+                                <label>Tugas (30%)</label>
+                                <input type="number" id="n-tugas" min="0" max="100" required placeholder="0">
+                            </div>
+                            <div class="input-box">
+                                <label>UTS (30%)</label>
+                                <input type="number" id="n-uts" min="0" max="100" required placeholder="0">
+                            </div>
+                            <div class="input-box">
+                                <label>UAS (30%)</label>
+                                <input type="number" id="n-uas" min="0" max="100" required placeholder="0">
+                            </div>
+                        </div>
+
+                        <div class="result-box">
+                            <label>Nilai Akhir</label>
+                            <input type="text" id="n-akhir" disabled value="0.00" class="display-grade">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit-nilai" class="btn-primary">Simpan Nilai</button>
+                            <button type="button" id="btn-cancel-nilai" class="btn-secondary btn-cancel">Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container container-card">
+                    <div class="table-header">
+                        <h2>Rekapitulasi Nilai</h2>
+                        <div class="search-box">
+                            <span class="material-icons-sharp">search</span>
+                            <input type="search" id="search-nilai" placeholder="Cari data...">
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="tabel-nilai">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Mahasiswa</th>
+                                    <th>Mata Kuliah</th>
+                                    <th>SKS</th>
+                                    <th>Hadir</th>
+                                    <th>Tugas</th>
+                                    <th>UTS</th>
+                                    <th>UAS</th>
+                                    <th>Akhir</th>
+                                    <th>Bobot</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-tabel-nilai">
+                                <tr class="skeleton-row"><td colspan="11"><div class="skeleton"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="pagination-nilai"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-mahasiswa" class="page-content">
+            <div class="container-grid">
+                <div class="form-container container-card">
+                    <h2 id="form-title-mhs">Data Mahasiswa</h2>
+                    <form id="form-mahasiswa">
+                        <div class="form-group">
+                            <label for="mhs-nim">NIM</label>
+                            <input type="text" id="mhs-nim" required minlength="10" maxlength="10" pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label for="mhs-nama">Nama Lengkap</label>
+                            <input type="text" id="mhs-nama" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="mhs-jurusan">Jurusan/Prodi</label>
+                            <input type="text" id="mhs-jurusan" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="mhs-angkatan">Tahun Angkatan</label>
+                            <input type="number" id="mhs-angkatan" required min="2000" max="2050">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit-mhs" class="btn-primary">Simpan</button>
+                            <button type="button" id="btn-cancel-mhs" class="btn-secondary btn-cancel">Batal</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container container-card">
+                    <div class="table-header">
+                        <h2>Daftar Mahasiswa</h2>
+                        <div class="search-box">
+                            <span class="material-icons-sharp">search</span>
+                            <input type="search" id="search-mahasiswa" placeholder="Cari Nama/NIM...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="tabel-mahasiswa">
+                            <thead>
+                                <tr>
+                                    <th>NIM</th>
+                                    <th>Nama</th>
+                                    <th>Jurusan</th>
+                                    <th>Angkatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-tabel-mahasiswa">
+                                <tr class="skeleton-row"><td colspan="5"><div class="skeleton"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="pagination-mahasiswa"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-dosen" class="page-content">
+            <div class="container-grid">
+                <div class="form-container container-card">
+                    <h2 id="form-title-dosen">Data Dosen</h2>
+                    <form id="form-dosen">
+                        <div class="form-group">
+                            <label for="dosen-nidn">NIDN</label>
+                            <input type="text" id="dosen-nidn" required minlength="10" maxlength="10" pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label for="dosen-nama">Nama Lengkap</label>
+                            <input type="text" id="dosen-nama" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="dosen-keahlian">Bidang Keahlian</label>
+                            <input type="text" id="dosen-keahlian" required minlength="4">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit-dosen" class="btn-primary">Simpan</button>
+                            <button type="button" id="btn-cancel-dosen" class="btn-secondary btn-cancel">Batal</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container container-card">
+                    <div class="table-header">
+                        <h2>Daftar Dosen</h2>
+                        <div class="search-box">
+                            <span class="material-icons-sharp">search</span>
+                            <input type="search" id="search-dosen" placeholder="Cari Dosen...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="tabel-dosen">
+                            <thead>
+                                <tr>
+                                    <th>NIDN</th>
+                                    <th>Nama</th>
+                                    <th>Keahlian</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-tabel-dosen">
+                                <tr class="skeleton-row"><td colspan="4"><div class="skeleton"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="pagination-dosen"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-matkul" class="page-content">
+            <div class="container-grid">
+                <div class="form-container container-card">
+                    <h2 id="form-title-matkul">Data Mata Kuliah</h2>
+                    <form id="form-matkul">
+                        <div class="form-group">
+                            <label for="matkul-kode">Kode MK</label>
+                            <input type="text" id="matkul-kode" required minlength="4" maxlength="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="matkul-nama">Nama Mata Kuliah</label>
+                            <input type="text" id="matkul-nama" required minlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="matkul-sks">Jumlah SKS</label>
+                            <input type="number" id="matkul-sks" required min="1" max="6">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit-matkul" class="btn-primary">Simpan</button>
+                            <button type="button" id="btn-cancel-matkul" class="btn-secondary btn-cancel">Batal</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container container-card">
+                    <div class="table-header">
+                        <h2>Daftar Mata Kuliah</h2>
+                        <div class="search-box">
+                            <span class="material-icons-sharp">search</span>
+                            <input type="search" id="search-matkul" placeholder="Cari Matkul...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="tabel-matkul">
+                            <thead>
+                                <tr>
+                                    <th>Kode MK</th>
+                                    <th>Nama Mata Kuliah</th>
+                                    <th>SKS</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-tabel-matkul">
+                                <tr class="skeleton-row"><td colspan="4"><div class="skeleton"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="pagination-matkul"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <div id="toast-notification"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
